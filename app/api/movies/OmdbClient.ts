@@ -1,6 +1,5 @@
 import axios from 'axios';
 import {OmdbSearchResponse} from "@/app/types/omdb/OmdbSearchResponse";
-import {OmdbMovie} from "@/app/types/omdb/OmdbMovie";
 
 class OmdbClient {
     private readonly apiKey: string;
@@ -37,7 +36,7 @@ class OmdbClient {
         }
     }
 
-    async findByImdbId(imdbID: string): Promise<any> {
+    async findByImdbId(imdbID: string) {
         try {
             const response = await axios.get(this.baseUrl, {
                 params: {
