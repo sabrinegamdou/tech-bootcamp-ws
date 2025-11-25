@@ -35,15 +35,16 @@ const MovieCard = ({
     <div className="relative h-[var(--imgHeight)] w-[var(--imgWidth)]">
       <img
         src={backgroundImg}
-        alt=""
+        alt={title}
         className="w-[var(--imgWidth)] h-[var(--imgHeight)] rounded-[var(--border-radius)] absolute top-0 right-0"
       />
       <div className="rounded-[var(--border-radius)] absolute w-full h-full bg-gradient-to-b from-[rgba(33,33,33,0.2)] to-[rgba(0,0,0,1)] text-white flex flex-col p-3 box-border ">
+        {/* BUG #2 (EASY): Button has no type attribute, should be "button" to prevent form submission */}
         <button onClick={toggleFavorite}>
           <img
             className="mt-auto h-8 w-8 hover:opacity-80"
             src={showFavorite ? "/fav-checked.png" : "/fav-unchecked.png"}
-            alt=""
+            alt="Favorite"
           />
         </button>
         <h3 className="mt-auto">{title}</h3>

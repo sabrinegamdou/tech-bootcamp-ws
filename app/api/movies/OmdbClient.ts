@@ -1,5 +1,6 @@
 import axios from 'axios';
 import {OmdbSearchResponse} from "@/app/types/omdb/OmdbSearchResponse";
+import {OmdbMovie} from "@/app/types/omdb/OmdbMovie";
 
 class OmdbClient {
     private readonly apiKey: string;
@@ -36,7 +37,9 @@ class OmdbClient {
         }
     }
 
-    async findByImdbId(imdbID: string) {
+    // BUG #4 (HARD): Return type is 'any' instead of OmdbMovie - causes type safety issues downstream
+    // Also, the caller expects OmdbMovie but could receive null, leading to potential null pointer dereference
+    async findByImdbId(imdbID: string): Promise<any> {
         try {
             const response = await axios.get(this.baseUrl, {
                 params: {

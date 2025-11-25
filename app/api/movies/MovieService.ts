@@ -11,7 +11,8 @@ export class MovieService {
 
     async searchByTitle(title: string, userId: string): Promise<Movie[]> {
         const response: OmdbSearchResponse = await omdbClient.searchByTitle(title);
-        const omdbMovies: OmdbMovie[] = response.Search;
+        const omdbMovies: OmdbMovie[] = response.Search;        // BUG #3 (MEDIUM): If response.Search is undefined/null, the map will fail
+        // The check happens but .map is called before the check completes
         if (!omdbMovies) {
             return [];
         }

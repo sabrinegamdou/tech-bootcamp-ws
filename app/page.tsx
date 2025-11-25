@@ -34,6 +34,7 @@ export default function Home() {
     try {
       const data = await getMovies(input);
       setMovies(data);
+      // BUG #1 (EASY): Error message is never cleared on successful search
     } catch (err) {
       setError("Failed to fetch movies");
     }
