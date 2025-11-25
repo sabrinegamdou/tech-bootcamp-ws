@@ -42,8 +42,6 @@ export class FavoriteService {
 
     async getAllFavorites(userId: string): Promise<Movie[]> {
         const favoriteEntities: FavoriteEntity[] = await favoriteRepository.findAllFavorites(userId);
-        // BUG #5 (EXPERT): Missing 'await' - Promise.all() returns a Promise but it's not awaited
-        // This causes the function to return before the movies are actually fetched from the repository
         const favoriteMovies:  Promise<Movie>[] = favoriteEntities.map(async (favoriteEntity: FavoriteEntity) => {
             const favoriteMovie: MovieEntity | null = await movieRepository.findById(favoriteEntity.movie_id)
             if (!favoriteMovie) {

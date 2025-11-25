@@ -37,8 +37,6 @@ class OmdbClient {
         }
     }
 
-    // BUG #4 (HARD): Return type is 'any' instead of OmdbMovie - causes type safety issues downstream
-    // Also, the caller expects OmdbMovie but could receive null, leading to potential null pointer dereference
     async findByImdbId(imdbID: string): Promise<any> {
         try {
             const response = await axios.get(this.baseUrl, {
