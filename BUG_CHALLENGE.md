@@ -1,4 +1,4 @@
-# 🐛 Bug Challenge - Student Exercise (Unsolved)
+# 🐛 Bug Challenge
 
 This app lets you search for movies and manage a list of favorites. However, there are some bugs affecting the user experience.
 
