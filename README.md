@@ -150,7 +150,7 @@ Now everything seems to work and we are ready to start coding! 🚀
 We want to be able to search for movie titles in the frontend and display the search results.
 First, make sure your server is still running, and go to `http://localhost:3000` in your browser.
 There you will see a search field where you can search for movies. Try searching for a movie title, and you will see
-the message "Failed to fetch movies".
+the message "Failed to fetch movies"
 
 ![Prisma Studio](resources/failed-to-fetch-movies.png)
 
